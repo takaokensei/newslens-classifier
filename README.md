@@ -4,7 +4,7 @@
   <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=1a1a2e&height=120&section=header"/>
   
   <h1>
-    <img src="https://readme-typing-svg.herokuapp.com/?lines=Text+Classification+Showdown;TF-IDF+vs+BERT+Embeddings;Production-Grade+MLOps;Semantic+vs+Efficiency&font=Fira+Code&center=true&width=600&height=50&color=4A90E2&vCenter=true&pause=1000&size=24" />
+    <img src="https://readme-typing-svg.herokuapp.com/?lines=Text+Classification+Showdown;TF-IDF+vs+BERT+Embeddings;Reproducible+Evaluation;Semantic+vs+Efficiency&font=Fira+Code&center=true&width=600&height=50&color=4A90E2&vCenter=true&pause=1000&size=24" />
   </h1>
   
   <samp>UFRN · Electrical Engineering · ELE 606 – Final Project</samp>
@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/Python-3.8+-4A90E2?style=for-the-badge&logo=python&logoColor=white"/>
   <img src="https://img.shields.io/badge/BERT-Portuguese-EE4C2C?style=for-the-badge&logo=huggingface&logoColor=white"/>
   <img src="https://img.shields.io/badge/Groq-LLM_API-00C853?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/Status-Production_Ready-00C853?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/Status-Academic_Project-4A90E2?style=for-the-badge"/>
 </div>
 
 <br/>
@@ -31,7 +31,6 @@ class NewsLensClassifier:
         self.course = "ELE 606 - Final Project"
         self.professor = "Prof. José Alfredo F. Costa"
         self.author = "Cauã Vitor Figueredo Silva"
-        self.student_id = "20220014216"
         self.email = "cauavitorfigueredo@gmail.com"
         self.date = "December 2025"
         self.python_version = "3.8+"
@@ -447,13 +446,16 @@ python scripts/test_production.py
 </tr>
 </table>
 
+> [!NOTE]
+> **Small test set.** These scores come from one split with 63 test articles, out of 315 in total. BERT + SVM got all 63 right and TF-IDF + SVM got 61, so the gap between them is two articles. A score of 1.0 here does not mean the model makes no mistakes on new text: with 63 out of 63 correct, a 95% confidence interval for accuracy still goes down to about 94%.
+
 ### 🎯 Key Findings
 
 <table align="center">
 <tr>
 <td align="center" width="25%">
-<strong>🏅 Perfect Classification</strong><br/><br/>
-<samp><strong>BERT + SVM</strong> achieved F1=1.0 on test set, capturing all semantic nuances correctly</samp>
+<strong>🏅 Best Test Score</strong><br/><br/>
+<samp><strong>BERT + SVM</strong> classified all 63 test articles correctly (F1=1.0)</samp>
 </td>
 <td align="center" width="25%">
 <strong>⚖️ Efficiency Champion</strong><br/><br/>
@@ -726,8 +728,6 @@ pdflatex relatorio.tex
   
   <strong>Cauã Vitor Figueredo Silva</strong>
   <br/>
-  <samp>Student ID: 20220014216</samp>
-  <br/>
   <samp>Department of Electrical Engineering</samp>
   <br/>
   <samp>Center of Technology - Federal University of Rio Grande do Norte (UFRN)</samp>
@@ -742,7 +742,7 @@ pdflatex relatorio.tex
   <a href="https://github.com/takaokensei">
     <img src="https://img.shields.io/badge/-GitHub-181717?style=for-the-badge&logo=github&logoColor=white"/>
   </a>
-  <a href="https://www.linkedin.com/in/cauã-vitor-7bb072286/">
+  <a href="https://www.linkedin.com/in/caua-vitor/">
     <img src="https://img.shields.io/badge/-LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"/>
   </a>
 
