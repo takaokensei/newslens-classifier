@@ -1,105 +1,36 @@
-# NewsLens AI Classifier
+# NewsLens
 
-<div align="center">
-  <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=1a1a2e&height=120&section=header"/>
-  
-  <h1>
-    <img src="https://readme-typing-svg.herokuapp.com/?lines=Text+Classification+Showdown;TF-IDF+vs+BERT+Embeddings;Reproducible+Evaluation;Semantic+vs+Efficiency&font=Fira+Code&center=true&width=600&height=50&color=4A90E2&vCenter=true&pause=1000&size=24" />
-  </h1>
-  
-  <samp>UFRN · Electrical Engineering · ELE 606 – Final Project</samp>
-  <br/><br/>
-  
-  <img src="https://img.shields.io/badge/Python-3.8+-4A90E2?style=for-the-badge&logo=python&logoColor=white"/>
-  <img src="https://img.shields.io/badge/BERT-Portuguese-EE4C2C?style=for-the-badge&logo=huggingface&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Groq-LLM_API-00C853?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/Status-Academic_Project-4A90E2?style=for-the-badge"/>
-</div>
+**The question:** to sort Brazilian news into 6 topics, is BERT worth its cost over plain TF-IDF?
 
-<br/>
+I trained the same two classifiers (SVM and XGBoost) on both kinds of text representation and compared accuracy, start-up time and size.
 
-## `> project.overview()`
+## Result
 
-```python
-class NewsLensClassifier:
-    def __init__(self):
-        self.title = "NewsLens AI Classifier"
-        self.subtitle = "Sparse vs Dense Embeddings: A Production Trade-off Study"
-        self.dataset = "Brazilian Portuguese News (315 samples, 6 categories)"
-        self.institution = "UFRN - Federal University of Rio Grande do Norte"
-        self.department = "Center of Technology - Electrical Engineering Dept."
-        self.course = "ELE 606 - Final Project"
-        self.professor = "Prof. José Alfredo F. Costa"
-        self.author = "Cauã Vitor Figueredo Silva"
-        self.email = "cauavitorfigueredo@gmail.com"
-        self.date = "December 2025"
-        self.python_version = "3.8+"
-    
-    def embeddings(self):
-        return {
-            "E1_TF-IDF": {
-                "type": "Sparse (Bag-of-Words)",
-                "features": "20,000 (unigrams + bigrams)",
-                "storage": "CSR Matrix (.npz)",
-                "cold_start": "0.08s",
-                "size": "0.18 MB"
-            },
-            "E2_BERT": {
-                "type": "Dense (Transformer)",
-                "model": "neuralmind/bert-base-portuguese-cased",
-                "dimensions": 768,
-                "pooling": "Mean Pooling",
-                "cold_start": "2.23s",
-                "size": "0.88 MB"
-            }
-        }
-    
-    def classifiers(self):
-        return {
-            "M1_SVM": {
-                "kernel": "Linear",
-                "class_weight": "balanced",
-                "probability": True
-            },
-            "M2_XGBoost": {
-                "n_estimators": 100,
-                "max_depth": 6,
-                "n_jobs": -1
-            }
-        }
-    
-    def production_features(self):
-        return [
-            "Stratified Train/Val/Test Split (60/20/20)",
-            "K-Fold Cross-Validation (5 folds) for robust evaluation",
-            "Bayesian Hyperparameter Optimization (Optuna TPE)",
-            "Prediction Logging System (CSV + SQLite)",
-            "Streamlit Monitoring Dashboard with Advanced Filters",
-            "Groq LLM Integration (llama-3.3-70b-versatile)",
-            "Class Profiling & Differential Error Analysis",
-            "Batch Processing Pipeline",
-            "Real-time Classification API",
-            "Export functionality (CSV download)"
-        ]
-    
-    def final_results(self):
-        return {
-            "best_model": {
-                "name": "BERT + SVM",
-                "f1_macro": 1.0,
-                "accuracy": 1.0,
-                "latency": "0.12 ms/doc"
-            },
-            "efficiency_champion": {
-                "name": "TF-IDF + SVM",
-                "f1_macro": 0.968,
-                "accuracy": 0.968,
-                "latency": "0.14 ms/doc",
-                "cold_start_advantage": "28x faster"
-            },
-            "key_insight": "TF-IDF achieves 96.8% of BERT performance with 28x faster cold start"
-        }
+| Model | F1 in 5-fold cross-validation | Correct on the test set | Start-up and first answer |
+|---|---|---|---|
+| BERT + SVM | **0.988** ± 0.016 | 63 of 63 | 2.23 s |
+| TF-IDF + SVM | 0.968 ± 0.021 | 61 of 63 | **0.08 s** |
+| BERT + XGBoost | 0.928 ± 0.027 | 61 of 63 | 2.30 s |
+| TF-IDF + XGBoost | 0.848 ± 0.036 | 45 of 63 | 0.11 s |
+
+**Conclusion:** for this dataset, TF-IDF + SVM is the better trade-off. BERT gets slightly more articles right, but takes about 28 times longer to start and needs a language model in memory.
+
+**Limits:** the dataset has only 315 articles, 252 for cross-validation and 63 for the final test, so a gap of two articles is not proof that BERT is better. The models learned from full articles and can miss the topic of a single sentence.
+
+## Run it
+
+You need Python 3.10 or newer. The trained models are in the repository, so you can classify text without training anything:
+
+```bash
+git clone https://github.com/takaokensei/newslens-classifier.git
+cd newslens-classifier
+pip install -r requirements.txt
+streamlit run apps/app_streamlit.py
 ```
+
+The first run downloads the BERT model. The explanations written by an LLM are optional and need a `GROQ_API_KEY`. To run the tests: `pip install pytest`, then `python -m pytest tests`.
+
+Final project for ELE 606 at UFRN (Federal University of Rio Grande do Norte), December 2025, supervised by Prof. José Alfredo F. Costa.
 
 <br/>
 
@@ -179,7 +110,7 @@ newslens-classifier/
 │
 ├── 📄 reports/
 │   ├── relatorio.tex           # LaTeX report (10-20 pages)
-│   └── prompt_gamma_ai.md      # Presentation script
+│   └── relatorio.pdf           # Compiled report
 │
 ├── .env                        # Groq API key (not in git)
 ├── .env.example                # Environment template
@@ -246,7 +177,7 @@ newslens-classifier/
 git clone https://github.com/takaokensei/newslens-classifier.git
 cd newslens-classifier
 
-# Create virtual environment (Python 3.8+ required)
+# Create virtual environment (Python 3.10+ required)
 python3 -m venv venv
 source venv/bin/activate  # Linux/Mac
 # or
@@ -263,19 +194,13 @@ cp .env.example .env
 ### Dependencies (`requirements.txt`)
 
 ```
-torch==2.0.1
-transformers==4.33.0
-sentence-transformers==2.2.2
-scikit-learn==1.3.0
-xgboost==1.7.6
-pandas==2.0.2
-numpy==1.24.3
-matplotlib==3.7.1
-seaborn==0.12.2
-streamlit==1.28.0
-plotly==5.17.0
-groq==0.4.0
-python-dotenv==1.0.0
+torch>=2.0.0
+transformers>=4.30.0
+sentence-transformers>=2.2.0
+scikit-learn==1.7.2
+xgboost>=2.0.0
+pandas>=2.0.0
+streamlit>=1.25.0
 ```
 
 <br/>
@@ -448,6 +373,9 @@ python scripts/test_production.py
 
 > [!NOTE]
 > **Small test set.** These scores come from one split with 63 test articles, out of 315 in total. BERT + SVM got all 63 right and TF-IDF + SVM got 61, so the gap between them is two articles. A score of 1.0 here does not mean the model makes no mistakes on new text: with 63 out of 63 correct, a 95% confidence interval for accuracy still goes down to about 94%.
+
+> [!NOTE]
+> **What the efficiency table leaves out.** Latency covers only the classifier, not the time to turn the text into an embedding, and size covers only the classifier file, not the BERT model itself. Cold start includes everything.
 
 ### 🎯 Key Findings
 
