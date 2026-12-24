@@ -29,6 +29,9 @@ FEATURE_CONFIG = {
     },
     'bert': {
         'model_name': 'neuralmind/bert-base-portuguese-cased',
+        # Same weights in safetensors (Hugging Face conversion, PR 5 of the model):
+        # current PyTorch versions refuse the original .bin file.
+        'revision': '4a78cfbf83c9c97533dd6d6694ca4323029ff061',
         'implementation': 'sentence-transformers',  # Defined library
         'pooling': 'mean',                          # Defined strategy
         'batch_size': 32,

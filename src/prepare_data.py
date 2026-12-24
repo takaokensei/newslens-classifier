@@ -151,6 +151,9 @@ def split_data(
     val_size = val_size or config['val_size']
     random_state = random_state or config['random_state']
     
+    # pandas 3 returns Arrow-backed strings, which train_test_split cannot index
+    texts = np.asarray(texts, dtype=object)
+
     # First split: train+val (80%) vs test (20%)
     X_temp, X_test, y_temp, y_test = train_test_split(
         texts,

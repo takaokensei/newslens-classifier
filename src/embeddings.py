@@ -136,10 +136,7 @@ def generate_bert_embeddings(
     
     # Load model if not provided
     if model is None:
-        model = SentenceTransformer(
-            config['model_name'],
-            device='cpu'  # Can be changed to 'cuda' if GPU available
-        )
+        model = load_bert_model()
     
     # Generate embeddings with mean pooling (automatic in sentence-transformers)
     embeddings = model.encode(
@@ -179,7 +176,10 @@ def load_bert_model(model_name: str = None):
             "Install it with: pip install sentence-transformers"
         )
     
-    if model_name is None:
-        model_name = FEATURE_CONFIG['bert']['model_name']
-    return SentenceTransformer(model_name, device='cpu')
+    config = FEATURE_CONFIG['bert']
+    revision = None
+    if model_name is None or model_name == config['model_name']:
+        model_name, revision = config['model_name'], config['revision']
+    # Can be changed to 'cuda' if a GPU is available
+    return SentenceTransformer(model_name, device='cpu', revision=revision)
 
