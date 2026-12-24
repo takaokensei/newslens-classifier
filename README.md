@@ -6,14 +6,16 @@ I trained the same two classifiers (SVM and XGBoost) on both kinds of text repre
 
 ## Result
 
-| Model | F1 in 5-fold cross-validation | Correct on the test set | Start-up and first answer |
+| Model | F1 in 5-fold cross-validation | Correct on the test set | Loading and first answer* |
 |---|---|---|---|
 | BERT + SVM | **0.988** ± 0.016 | 63 of 63 | 2.23 s |
 | TF-IDF + SVM | 0.968 ± 0.021 | 61 of 63 | **0.08 s** |
 | BERT + XGBoost | 0.928 ± 0.027 | 61 of 63 | 2.30 s |
 | TF-IDF + XGBoost | 0.848 ± 0.036 | 45 of 63 | 0.11 s |
 
-**Conclusion:** for this dataset, TF-IDF + SVM is the better trade-off. BERT gets slightly more articles right, but takes about 28 times longer to start and needs a language model in memory.
+**Conclusion:** for this dataset, TF-IDF + SVM is the better trade-off. BERT gets slightly more articles right, but took about 28 times longer in this measurement and needs a language model in memory.
+
+<sub>* Average of five runs. BERT is loaded only in the first run and reused in the other four, so a true cold start takes longer than 2.23 s. TF-IDF is read from disk every time.</sub>
 
 **Limits:** the dataset has only 315 articles, 252 for cross-validation and 63 for the final test, so a gap of two articles is not proof that BERT is better. The models learned from full articles and can miss the topic of a single sentence.
 
@@ -375,7 +377,7 @@ python scripts/test_production.py
 > **Small test set.** These scores come from one split with 63 test articles, out of 315 in total. BERT + SVM got all 63 right and TF-IDF + SVM got 61, so the gap between them is two articles. A score of 1.0 here does not mean the model makes no mistakes on new text: with 63 out of 63 correct, a 95% confidence interval for accuracy still goes down to about 94%.
 
 > [!NOTE]
-> **What the efficiency table leaves out.** Latency covers only the classifier, not the time to turn the text into an embedding, and size covers only the classifier file, not the BERT model itself. Cold start includes everything.
+> **What the efficiency table leaves out.** Latency covers only the classifier, not the time to turn the text into an embedding, and size covers only the classifier file, not the BERT model itself. Cold start is the average of five runs that load the classifier and classify one sentence, with BERT kept in memory after the first.
 
 ### 🎯 Key Findings
 
